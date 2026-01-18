@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>فريق رعايتك للخدمات الصحية المنزلية</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        .header {
+            background-color: #2d3748;
+            color: white;
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-menu a {
+            color: white;
+            text-decoration: none;
+            transition: opacity 0.3s;
+            font-weight: 500;
+        }
+
+        .nav-menu a:hover {
+            opacity: 0.8;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background-image: url("img/piqsels.com-id-stkkm.jpg");
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            background-size: cover;
+            color: darkred;
+            border: #25d366;
+            padding: 150px 2rem 100px;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            animation: fadeInDown 1s;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            opacity: 0.95;
+        }
+
+        .cta-button {
+            background: white;
+            color: #667eea;
+            padding: 15px 40px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            color: blueviolet;
+            background-color: #333;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+        }
+
+        .section {
+            margin-bottom: 4rem;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            color: #667eea;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: #764ba2;
+            margin: 1rem auto;
+            border-radius: 2px;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .service-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+            border-top: 4px solid #667eea;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+        }
+
+        .service-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .service-card h3 {
+            color: #667eea;
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .about-text {
+            line-height: 1.8;
+        }
+
+        .about-text h3 {
+            color: #667eea;
+            margin-bottom: 1rem;
+            font-size: 1.8rem;
+        }
+
+        .about-features {
+            list-style: none;
+        }
+
+        .about-features li {
+            padding: 0.8rem 0;
+            padding-right: 2rem;
+            position: relative;
+        }
+
+        .about-features li::before {
+            content: '✓';
+            position: absolute;
+            right: 0;
+            color: #667eea;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        .locations {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding: 3rem;
+            border-radius: 15px;
+            margin: 3rem 0;
+        }
+
+        .locations h3 {
+            color: #667eea;
+            text-align: center;
+            font-size: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .location-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            text-align: center;
+        }
+
+        .location-item {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.1);
+        }
+
+        .location-item span {
+            font-size: 3rem;
+            display: block;
+            margin-bottom: 1rem;
+        }
+
+        .contact-info {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        .contact-info h3 {
+            color: #667eea;
+            margin-bottom: 1.5rem;
+            font-size: 2rem;
+        }
+
+        .contact-details {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .contact-item {
+            font-size: 1.2rem;
+            padding: 1rem;
+            background: #f5f7fa;
+            border-radius: 10px;
+        }
+
+        .footer {
+            background: #2d3748;
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 4rem;
+        }
+
+        .whatsapp-float {
+            position: fixed;
+            width: 60px;
+            height: 60px;
+            bottom: 30px;
+            left: 30px;
+            background-color: #25d366;
+            color: white;
+            border-radius: 50px;
+            text-align: center;
+            font-size: 35px;
+            box-shadow: 2px 2px 15px rgba(0,0,0,0.3);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            animation: pulse 2s infinite;
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+            box-shadow: 2px 2px 25px rgba(0,0,0,0.4);
+        }
+
+        @keyframes pulse {
+            0% {
+                box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7);
+            }
+            70% {
+                box-shadow: 0 0 0 15px rgba(37, 211, 102, 0);
+            }
+            100% {
+                box-shadow: 0 0 0 0 rgba(37, 211, 102, 0);
+            }
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-menu {
+                gap: 1rem;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            .about-content {
+                grid-template-columns: 1fr;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .whatsapp-float {
+                width: 50px;
+                height: 50px;
+                font-size: 28px;
+                bottom: 20px;
+                left: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="nav-container">
+            <div class="logo">🏥 فريق رعايتك</div>
+            <nav>
+                <ul class="nav-menu">
+                    <li><a href="#home">الرئيسية</a></li>
+                    <li><a href="#services">خدماتنا</a></li>
+                    <li><a href="#about">من نحن</a></li>
+                    <li><a href="#locations">مناطق الخدمة</a></li>
+                    <li><a href="#contact">اتصل بنا</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <h1>فريق رعايتك للخدمات الصحية المنزلية</h1>
+        <p>نقدم لك الرعاية الصحية المتميزة في راحة منزلك</p>
+        <p>نخدم السنبلاوين والمنصورة وما حولهما</p>
+        <a href="#contact" class="cta-button">احجز الآن</a>
+    </section>
+
+    <!-- Services Section -->
+    <div class="container">
+        <section id="services" class="section">
+            <h2 class="section-title">خدماتنا المتميزة</h2>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">💉</div>
+                    <h3>الحقن والمحاليل</h3>
+                    <p>تقديم خدمات الحقن الوريدي والعضلي والمحاليل الطبية بأمان تام وبأيدي متخصصة في منزلك</p>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">🩺</div>
+                    <h3>الفحص الطبي المنزلي</h3>
+                    <p>فحص شامل وقياس العلامات الحيوية والكشف الطبي المنزلي من قبل كادر طبي مؤهل</p>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">🔬</div>
+                    <h3>التحاليل المنزلية</h3>
+                    <p>سحب عينات التحاليل من المنزل بكل سهولة وأمان مع نتائج دقيقة وسريعة</p>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">♿</div>
+                    <h3>رعاية المسنين</h3>
+                    <p>توفير رعاية خاصة وشاملة لكبار السن بما يتناسب مع احتياجاتهم الصحية والنفسية</p>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">🏥</div>
+                    <h3>التمريض المنزلي</h3>
+                    <p>خدمات تمريضية متكاملة على مدار الساعة لرعاية المرضى في منازلهم</p>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">💊</div>
+                    <h3>متابعة العلاج</h3>
+                    <p>متابعة دورية للحالات المرضية والتأكد من الالتزام بالخطة العلاجية</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="section">
+            <h2 class="section-title">من نحن</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <h3>فريق رعايتك - شريكك الصحي الموثوق</h3>
+                    <p>نحن فريق متخصص في تقديم الخدمات الصحية المنزلية بأعلى معايير الجودة والاحترافية. نؤمن بأن الرعاية الصحية يجب أن تكون متاحة ومريحة للجميع، لذلك نقدم خدماتنا في راحة منزلك.</p>
+                    <p style="margin-top: 1rem;">يتكون فريقنا من كادر طبي مؤهل وذو خبرة عالية، مدرب على أحدث الممارسات الطبية ملتزم بتقديم أفضل رعاية ممكنة لعملائنا.</p>
+                </div>
+                <div>
+                    <ul class="about-features">
+                        <li>كادر طبي مؤهل ومدرب</li>
+                        <li>خدمة على مدار الساعة</li>
+                        <li>معدات طبية حديثة ومعقمة</li>
+                        <li>أسعار تنافسية ومناسبة</li>
+                        <li>سرعة في الاستجابة والوصول</li>
+                        <li>خصوصية وسرية تامة</li>
+                        <li>متابعة مستمرة للحالات</li>
+                        <li>خدمة عملاء متميزة</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Locations Section -->
+        <section id="locations" class="locations">
+            <h3>مناطق تغطية خدماتنا</h3>
+            <div class="location-grid">
+                <div class="location-item">
+                    <span>📍</span>
+                    <h4>السنبلاوين</h4>
+                    <p>نغطي جميع أنحاء مدينة السنبلاوين والقرى المحيطة</p>
+                </div>
+                <div class="location-item">
+                    <span>📍</span>
+                    <h4>المنصورة</h4>
+                    <p>خدمات شاملة في جميع أحياء ومناطق المنصورة</p>
+                </div>
+                <div class="location-item">
+                    <span>📍</span>
+                    <h4>المناطق المحيطة</h4>
+                    <p>نمتد لخدمة القرى والمناطق القريبة من السنبلاوين والمنصورة</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="section">
+            <h2 class="section-title">اتصل بنا</h2>
+            <div class="contact-info">
+                <h3>نحن في خدمتكم على مدار الساعة</h3>
+                <p style="font-size: 1.1rem; color: #666; margin-top: 1rem;">للحجز والاستفسارات، تواصل معنا الآن</p>
+                <div class="contact-details">
+                    <div class="contact-item">
+                        <strong>📱 الهاتف / واتساب:</strong><br>
+                        <a href="https://wa.me/201015519617" style="color: #667eea; text-decoration: none; font-size: 1.5rem;">01015519617</a>
+                    </div>
+                    <div class="contact-item">
+                        <strong>📍 مناطق الخدمة:</strong><br>
+                        السنبلاوين - المنصورة - المناطق المحيطة
+                    </div>
+                    <div class="contact-item">
+                        <strong>🕐 مواعيد العمل:</strong><br>
+                        24 ساعة - 7 أيام في الأسبوع
+                    </div>
+                </div>
+                <a href="https://wa.me/201015519617" class="cta-button" style="margin-top: 2rem;">تواصل عبر واتساب</a>
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>&copy; 2026 فريق رعايتك للخدمات الصحية المنزلية - جميع الحقوق محفوظة</p>
+        <p style="margin-top: 0.5rem;">السنبلاوين - المنصورة - الدقهلية</p>
+    </footer>
+
+    <!-- WhatsApp Floating Button -->
+    <a href="https://wa.me/201015519617" class="whatsapp-float" target="_blank" title="تواصل معنا عبر واتساب">
+        <span>💬</span>
+    </a>
+
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Add active class to navigation on scroll
+        window.addEventListener('scroll', () => {
+            let current = '';
+            const sections = document.querySelectorAll('section');
+            
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (scrollY >= (sectionTop - 100)) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            document.querySelectorAll('.nav-menu a').forEach(link => {
+                link.style.opacity = '0.8';
+                if (link.getAttribute('href').includes(current)) {
+                    link.style.opacity = '1';
+                }
+            });
+        });
+    </script>
+</body>
+</html>
